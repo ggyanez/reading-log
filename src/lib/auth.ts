@@ -35,6 +35,14 @@ export function isValidPassword(input: string): boolean {
   return safeEqual(input, password);
 }
 
+// Read-only token for /api/data (scheduled summaries and other scripts).
+// Separate from APP_PASSWORD so a leaked URL can't be used to log in.
+export function isValidExportToken(input: string | null): boolean {
+  const token = process.env.EXPORT_TOKEN;
+  if (!token || !input) return false;
+  return safeEqual(input, token);
+}
+
 // Constant-time comparison, so response timing doesn't leak how many
 // leading characters matched.
 function safeEqual(a: string, b: string): boolean {

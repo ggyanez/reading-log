@@ -2,6 +2,11 @@ import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, isValidSessionToken } from "@/lib/auth";
 
 export async function proxy(request: NextRequest) {
+  // Authorized by its own ?token= in the route handler, not by the cookie.
+  if (request.nextUrl.pathname === "/api/data") {
+    return NextResponse.next();
+  }
+
   const authed = await isValidSessionToken(request.cookies.get(SESSION_COOKIE)?.value);
   const onLogin = request.nextUrl.pathname === "/login";
 

@@ -29,7 +29,7 @@ Behind a single password (a signed, long-lived cookie). Enough for one person; n
    node --env-file=.env.local db/apply-schema.mjs
    ```
    For local-only development, `TURSO_DATABASE_URL=file:local.db` works without a token.
-2. Set `APP_PASSWORD` and `AUTH_SECRET` (`openssl rand -hex 32`) in `.env.local`.
+2. Set `APP_PASSWORD` and `AUTH_SECRET` (`openssl rand -hex 32`) in `.env.local`. Optionally set `EXPORT_TOKEN` to enable the read-only JSON dump at `/api/data?token=…`.
 3. Notion: create an internal integration at [notion.so/profile/integrations](https://www.notion.so/profile/integrations), copy its token to `NOTION_TOKEN`, and connect it to both databases (⋯ → Connections). Set `NOTION_DATA_SOURCE_GENERAL` / `NOTION_DATA_SOURCE_INFORMATICA` to their data source ids. The expected properties are `Nombre`, `Autor`, `Categoría`, `Estado de lectura` and `Rating`.
 4. Run it:
    ```bash
