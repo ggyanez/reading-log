@@ -12,12 +12,14 @@ import {
   isValidPassword,
 } from "@/lib/auth";
 import { fetchAllBooks } from "@/lib/notion";
+import { IS_DEMO } from "@/lib/demo";
 
 export type ActionResult<T = null> = { ok: true; data: T } | { ok: false; error: string };
 
 // ---------- auth ----------
 
 export async function login(_prev: string | null, formData: FormData): Promise<string | null> {
+  if (IS_DEMO) redirect("/");
   const password = String(formData.get("password") ?? "");
   if (!isValidPassword(password)) {
     // Slows down guessing; there's no rate limiting beyond this.
@@ -35,6 +37,7 @@ export async function login(_prev: string | null, formData: FormData): Promise<s
 }
 
 export async function logout(): Promise<void> {
+  if (IS_DEMO) redirect("/");
   (await cookies()).delete(SESSION_COOKIE);
   redirect("/login");
 }
@@ -111,6 +114,9 @@ export async function setStepMinutes(step: number): Promise<ActionResult> {
 
 export async function syncNotion(): Promise<ActionResult<{ books: number; removed: number }>> {
   await requireSession();
+  if (IS_DEMO) {
+    return { ok: false, error: "La demo no se conecta a Notion" };
+  }
   let books;
   try {
     books = await fetchAllBooks();

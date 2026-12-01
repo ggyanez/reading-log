@@ -2,6 +2,7 @@ import { logout } from "@/app/actions";
 import { StepPicker, SyncButton } from "@/components/SettingsPanel";
 import { getSettings } from "@/lib/data";
 import { formatDateTime } from "@/lib/time";
+import { IS_DEMO } from "@/lib/demo";
 
 export default async function AjustesPage() {
   const settings = await getSettings();
@@ -10,16 +11,23 @@ export default async function AjustesPage() {
     <div className="space-y-6">
       <h1 className="font-serif text-3xl font-semibold">Ajustes</h1>
 
-      <Section
-        title="Notion"
-        description={
-          settings.lastSyncAt
-            ? `Última sincronización: ${formatDateTime(settings.lastSyncAt)}`
-            : "Todavía no se sincronizó."
-        }
-      >
-        <SyncButton />
-      </Section>
+      {IS_DEMO ? (
+        <Section
+          title="Notion"
+          description="En la versión real, la biblioteca se sincroniza (solo lectura) desde dos bases de Notion: Carrera y Personal. En esta demo los libros son de ejemplo."
+        />
+      ) : (
+        <Section
+          title="Notion"
+          description={
+            settings.lastSyncAt
+              ? `Última sincronización: ${formatDateTime(settings.lastSyncAt)}`
+              : "Todavía no se sincronizó."
+          }
+        >
+          <SyncButton />
+        </Section>
+      )}
 
       <Section title="Paso del selector" description="Cuántos minutos suma o resta cada toque.">
         <StepPicker value={settings.stepMinutes} />
@@ -35,11 +43,13 @@ export default async function AjustesPage() {
         </a>
       </Section>
 
-      <form action={logout}>
-        <button type="submit" className="w-full py-3 text-sm font-medium text-danger">
-          Cerrar sesión
-        </button>
-      </form>
+      {!IS_DEMO && (
+        <form action={logout}>
+          <button type="submit" className="w-full py-3 text-sm font-medium text-danger">
+            Cerrar sesión
+          </button>
+        </form>
+      )}
     </div>
   );
 }
@@ -51,12 +61,12 @@ function Section({
 }: {
   title: string;
   description: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   return (
     <section className="rounded-3xl border border-line bg-surface px-5 py-4">
       <h2 className="font-medium">{title}</h2>
-      <p className="mt-0.5 mb-3 text-sm text-muted">{description}</p>
+      <p className={`mt-0.5 text-sm text-muted ${children ? "mb-3" : ""}`}>{description}</p>
       {children}
     </section>
   );

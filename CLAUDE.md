@@ -14,3 +14,4 @@ Personal reading time tracker, conceived as a project time tracker — **not** a
 - Books come from two Notion databases, **read-only** (never write to Notion). `library` = which database: `informatica` → Carrera, `general` → Personal. Books missing from a sync get `removed_at` and stay (dimmed) if they have sessions.
 - Light "paper" palette defined as Tailwind theme tokens in `src/app/globals.css`. `career`/`personal` are the validated chart pair; `*-soft` variants are backgrounds only.
 - Local dev can use `TURSO_DATABASE_URL=file:local.db` (gitignored).
+- Public demo: a second Vercel project (`reading-log-demo`) builds this same repo with `DEMO_MODE=1` and its own Turso db. `IS_DEMO` (`src/lib/demo.ts`) turns off login and the Notion sync and shows a banner; `/api/demo/reset` (Vercel Cron in `vercel.json`, `CRON_SECRET`) reseeds it nightly from `src/lib/demo-seed.ts`. Any new external integration or login-related UI must be gated by `IS_DEMO` too.

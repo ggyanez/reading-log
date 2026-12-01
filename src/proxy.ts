@@ -1,10 +1,18 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, isValidSessionToken } from "@/lib/auth";
+import { IS_DEMO } from "@/lib/demo";
 
 export async function proxy(request: NextRequest) {
   // Authorized by its own ?token= in the route handler, not by the cookie.
   if (request.nextUrl.pathname === "/api/data") {
     return NextResponse.next();
+  }
+
+  // The demo has no login: everyone is in, and /login just goes home.
+  if (IS_DEMO) {
+    return request.nextUrl.pathname === "/login"
+      ? NextResponse.redirect(new URL("/", request.url))
+      : NextResponse.next();
   }
 
   const authed = await isValidSessionToken(request.cookies.get(SESSION_COOKIE)?.value);

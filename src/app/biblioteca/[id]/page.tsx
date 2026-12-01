@@ -4,6 +4,7 @@ import SessionRow from "@/components/SessionRow";
 import { getBook, getSettings } from "@/lib/data";
 import { TRACKS } from "@/lib/books";
 import { formatDate, formatMinutes } from "@/lib/time";
+import { IS_DEMO } from "@/lib/demo";
 
 export default async function BookPage({ params }: PageProps<"/biblioteca/[id]">) {
   const { id } = await params;
@@ -27,7 +28,7 @@ export default async function BookPage({ params }: PageProps<"/biblioteca/[id]">
           {[book.status, book.rating].filter(Boolean).join(" · ")}
           {book.removedAt ? (
             <span className="block text-danger">Ya no está en Notion</span>
-          ) : (
+          ) : IS_DEMO ? null : (
             <>
               {" · "}
               <a href={book.notionUrl} target="_blank" rel="noreferrer" className="text-accent underline underline-offset-4">
