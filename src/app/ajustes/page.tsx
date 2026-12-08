@@ -21,8 +21,8 @@ export default async function AjustesPage() {
           title="Notion"
           description={
             settings.lastSyncAt
-              ? `Última sincronización: ${formatDateTime(settings.lastSyncAt)}`
-              : "Todavía no se sincronizó."
+              ? `Se sincroniza sola al abrir la app. Última vez: ${formatDateTime(settings.lastSyncAt)}`
+              : "Se sincroniza sola al abrir la app. Todavía no se sincronizó."
           }
         >
           <SyncButton />

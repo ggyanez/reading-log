@@ -9,7 +9,7 @@ Books aren't managed here: they're read from two Notion databases (one for caree
 - **Registrar** — the books currently marked "Leyendo" as big cards, search for any other one, a ±5 minute stepper that starts at your last logged amount, and an optional date/time (defaults to now). Undo right after logging.
 - **Biblioteca** — every book from both Notion databases, grouped by reading status, with the total time logged. Each book has its own page with its sessions, editable.
 - **Estadísticas** — this week vs. your recent average, minutes per week by track (career / personal), days with reading in the last 30, when in the day you read, and totals per book.
-- **Ajustes** — sync with Notion, stepper size, CSV export, log out.
+- **Ajustes** — manual sync with Notion (it also syncs by itself when Registrar or Biblioteca opens, at most once a minute), stepper size, CSV export, log out.
 
 Behind a single password (a signed, long-lived cookie). Enough for one person; not a multi-user auth model.
 

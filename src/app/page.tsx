@@ -1,8 +1,10 @@
 import Link from "next/link";
+import AutoSync from "@/components/AutoSync";
 import LogForm from "@/components/LogForm";
 import { getBooks, getLastMinutes, getRecentSessions, getSettings } from "@/lib/data";
 import { TRACKS } from "@/lib/books";
 import { formatDateTime, formatMinutes } from "@/lib/time";
+import { IS_DEMO } from "@/lib/demo";
 
 export default async function RegistrarPage() {
   const [books, lastMinutes, settings, recent] = await Promise.all([
@@ -14,6 +16,7 @@ export default async function RegistrarPage() {
 
   return (
     <div className="space-y-10">
+      {!IS_DEMO && <AutoSync lastSyncAt={settings.lastSyncAt} />}
       <h1 className="font-serif text-3xl font-semibold">¿Qué leíste?</h1>
 
       <LogForm books={books} initialMinutes={lastMinutes} step={settings.stepMinutes} />
